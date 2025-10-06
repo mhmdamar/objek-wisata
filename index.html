@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisata Indonesia - Jelajahi Keindahan Nusantara</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        /* Menu */
+        .menu {
+            background: #34495e;
+            padding: 0;
+        }
+        
+        .menu ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .menu li {
+            margin: 0;
+        }
+        
+        .menu a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            transition: all 0.3s;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        .menu a:hover {
+            background: #2c3e50;
+            transform: translateY(-2px);
+        }
+        
+        .menu a.active {
+            background: #667eea;
+        }
+        
+        /* Content */
+        .content {
+            padding: 40px;
+            min-height: 500px;
+        }
+        
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .page-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .content h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .wisata-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .wisata-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .wisata-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .wisata-img {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border-bottom: 3px solid #667eea;
+}
+
+.wisata-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.wisata-card:hover .wisata-img img {
+    transform: scale(1.1);
+}
+        
+        .wisata-info {
+            padding: 20px;
+        }
+        
+        .wisata-info h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .wisata-info p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+        
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .gallery-item {
+    position: relative;
+    height: 250px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+}
+
+.gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+}
+
+.gallery-item:hover .gallery-img {
+    transform: scale(1.1);
+}
+
+.gallery-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 15px;
+    transform: translateY(100%);
+    transition: transform 0.3s;
+}
+
+.gallery-item:hover .gallery-caption {
+    transform: translateY(0);
+}
+        
+        /* Tips Section */
+        .tips-list {
+            display: grid;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .tip-item {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s;
+        }
+        
+        .tip-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .tip-item h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            animation: fadeIn 0.3s;
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2em;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: #333;
+        }
+        
+        .modal-content h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+        
+        .modal-icon {
+            font-size: 5em;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .info-section {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .info-section h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-section p, .info-section ul {
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        .info-section ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .info-section li {
+            margin-bottom: 8px;
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 30px auto;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            margin-bottom: 15px;
+        }
+        
+        .footer h3 {
+            margin-bottom: 15px;
+            color: #ecf0f1;
+        }
+        
+        .footer p {
+            opacity: 0.8;
+            line-height: 1.8;
+        }
+        
+        .social-links {
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 1.2em;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <table>
+            <!-- HEADER -->
+            <tr>
+                <td colspan="3" class="header">
+                    <h1>🏝️ Wisata Indonesia</h1>
+                    <p>Jelajahi Keindahan Kepulauan Nusantara</p>
+                </td>
+            </tr>
+            
+            <!-- MENU -->
+            <tr>
+                <td colspan="3" class="menu">
+                    <ul>
+                        <li><a href="#" onclick="showPage('index', event)" class="active">🏠 Beranda</a></li>
+                        <li><a href="#" onclick="showPage('destinasi', event)">🗺️ Destinasi</a></li>
+                        <li><a href="#" onclick="showPage('galeri', event)">📷 Galeri</a></li>
+                        <li><a href="#" onclick="showPage('tips', event)">💡 Tips Traveling</a></li>
+                        <li><a href="#" onclick="showPage('kontak', event)">📞 Kontak</a></li>
+                    </ul>                    
+                </td>
+            </tr>
+            
+            <!-- CONTENT -->
+            <tr>
+                <td colspan="3" class="content">
+                    <!-- BERANDA -->
+                    <div id="index" class="page-section active">
+                        <h2>Selamat Datang di Wisata Indonesia</h2>
+                        <p style="font-size: 1.1em; line-height: 1.8; color: #555;">
+                            Indonesia adalah negara kepulauan terbesar di dunia dengan lebih dari 17.000 pulau yang membentang dari Sabang sampai Merauke. Setiap pulau menawarkan keunikan tersendiri, mulai dari keindahan alam yang memukau, kekayaan budaya yang beragam, hingga kuliner yang menggugah selera.
+                        </p>
+                        <p style="font-size: 1.1em; line-height: 1.8; color: #555; margin-top: 20px;">
+                            Jelajahi keajaiban Indonesia bersama kami dan temukan destinasi impian Anda. Dari pantai-pantai eksotis, gunung berapi yang menakjubkan, hingga situs warisan budaya dunia - Indonesia memiliki segalanya untuk petualangan tak terlupakan Anda!
+                        </p>
+                        
+                        <div style="margin-top: 40px; text-align: center;">
+                            <h3 style="color: #2c3e50; margin-bottom: 20px;">Mengapa Memilih Indonesia?</h3>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+                                <div style="padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                                    <div style="font-size: 3em;">🌴</div>
+                                    <h4>17.000+ Pulau</h4>
+                                    <p>Keindahan alam yang tak terbatas</p>
+                                </div>
+                                <div style="padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                                    <div style="font-size: 3em;">🎭</div>
+                                    <h4>300+ Suku</h4>
+                                    <p>Kekayaan budaya yang beragam</p>
+                                </div>
+                                <div style="padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                                    <div style="font-size: 3em;">🍜</div>
+                                    <h4>Kuliner Nusantara</h4>
+                                    <p>Cita rasa yang menggugah selera</p>
+                                </div>
+                                <div style="padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                                    <div style="font-size: 3em;">🤝</div>
+                                    <h4>Keramahan</h4>
+                                    <p>Sambutan hangat penduduk lokal</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- DESTINASI -->
+                    <div id="destinasi" class="page-section">
+                        <h2>Destinasi Wisata Populer</h2>
+                        <p>Indonesia memiliki ribuan destinasi wisata menakjubkan yang tersebar dari Sabang sampai Merauke. Berikut adalah beberapa destinasi favorit yang wajib Anda kunjungi:</p>
+                        
+                        <div class="wisata-grid">
+                            <div class="wisata-card">
+                                <div class="wisata-img">
+                                    <img src="bromo.jpeg" alt="Gunung Bromo">
+                                </div>
+                                <div class="wisata-info">
+                                    <h3>Gunung Bromo</h3>
+                                    <p>Nikmati keindahan sunrise dan pemandangan gunung berapi yang spektakuler di Jawa Timur.</p>
+                                    <a href="#" onclick="showDetail('bromo'); return false;" class="btn">Selengkapnya</a>
+                                </div>
+                            </div>
+                        
+                            <div class="wisata-card">
+                                <div class="wisata-img">
+                                    <img src="bali.jpg" alt="Bali">
+                                </div>
+                                <div class="wisata-info">
+                                    <h3>Bali</h3>
+                                    <p>Pulau Dewata dengan pantai indah, budaya yang kaya, dan keramahan penduduk lokal.</p>
+                                    <a href="#" onclick="showDetail('bali'); return false;" class="btn">Selengkapnya</a>
+                                </div>
+                            </div>
+                        
+                            <div class="wisata-card">
+                                <div class="wisata-img">
+                                    <img src="komodo.jpeg" alt="Taman Nasional Komodo">
+                                </div>
+                                <div class="wisata-info">
+                                    <h3>Taman Nasional Komodo</h3>
+                                    <p>Habitat asli komodo dan keindahan bawah laut yang memukau di Nusa Tenggara Timur.</p>
+                                    <a href="#" onclick="showDetail('komodo'); return false;" class="btn">Selengkapnya</a>
+                                </div>
+                            </div>
+                        
+                            <div class="wisata-card">
+                                <div class="wisata-img">
+                                    <img src="borobudur.jpeg" alt="Candi Borobudur">
+                                </div>
+                                <div class="wisata-info">
+                                    <h3>Candi Borobudur</h3>
+                                    <p>Candi Buddha terbesar di dunia yang menjadi warisan budaya UNESCO di Jawa Tengah.</p>
+                                    <a href="#" onclick="showDetail('borobudur'); return false;" class="btn">Selengkapnya</a>
+                                </div>
+                            </div>
+                        
+                            <div class="wisata-card">
+                                <div class="wisata-img">
+                                    <img src="rajaampat.jpeg" alt="Raja Ampat">
+                                </div>
+                                <div class="wisata-info">
+                                    <h3>Raja Ampat</h3>
+                                    <p>Surga diving dengan keanekaragaman hayati laut terkaya di dunia, Papua Barat.</p>
+                                    <a href="#" onclick="showDetail('rajaampat'); return false;" class="btn">Selengkapnya</a>
+                                </div>
+                            </div>
+                        
+                            <div class="wisata-card">
+                                <div class="wisata-img">
+                                    <img src="danautoba.jpeg" alt="Danau Toba">
+                                </div>
+                                <div class="wisata-info">
+                                    <h3>Danau Toba</h3>
+                                    <p>Danau vulkanik terbesar di Asia Tenggara dengan keindahan alam yang memesona.</p>
+                                    <a href="#" onclick="showDetail('toba'); return false;" class="btn">Selengkapnya</a>
+                                </div>
+                            </div>
+                        </div>                        
+                        </div>
+                    <!-- GALERI -->
+                    <div id="galeri" class="page-section">
+                        <h2>Galeri Foto Wisata Indonesia</h2>
+                        <p>Jelajahi keindahan Indonesia melalui koleksi foto-foto menakjubkan dari berbagai destinasi wisata.</p>
+                        
+                        <div class="gallery-grid">
+                            <div class="gallery-item">
+                                <img src="bromo.jpeg" alt="Sunrise Bromo" class="gallery-img">
+                                <div class="gallery-caption">
+                                    <strong>Sunrise Bromo</strong><br>
+                                    Jawa Timur
+                                </div>
+                            </div>
+                        
+                            <div class="gallery-item">
+                                <img src="komodo.jpeg" alt="Pink Beach" class="gallery-img">
+                                <div class="gallery-caption">
+                                    <strong>Pink Beach</strong><br>
+                                    Komodo, NTT
+                                </div>
+                            </div>
+                        
+                            <div class="gallery-item">
+                                <img src="rajaampat.jpeg" alt="Raja Ampat" class="gallery-img">
+                                <div class="gallery-caption">
+                                    <strong>Keindahan Bawah Laut</strong><br>
+                                    Raja Ampat, Papua
+                                </div>
+                            </div>
+                        
+                            <div class="gallery-item">
+                                <img src="borobudur.jpeg" alt="Candi Prambanan" class="gallery-img">
+                                <div class="gallery-caption">
+                                    <strong>Candi Prambanan</strong><br>
+                                    Yogyakarta
+                                </div>
+                            </div>
+                        
+                            <div class="gallery-item">
+                                <img src="bali.jpg" alt="Sawah Terasering Ubud" class="gallery-img">
+                                <div class="gallery-caption">
+                                    <strong>Sawah Terasering</strong><br>
+                                    Ubud, Bali
+                                </div>
+                            </div>
+                        
+                            <div class="gallery-item">
+                                <img src="danautoba.jpeg" alt="Puncak Jayawijaya" class="gallery-img">
+                                <div class="gallery-caption">
+                                    <strong>Danau Toba</strong><br>
+                                    Sumatera Utara
+                                </div>
+                            </div>
+                        </div>                            
+                    </div>
+                    <!-- TIPS TRAVELING -->
+                    <div id="tips" class="page-section">
+                        <h2>Tips Traveling ke Indonesia</h2>
+                        <p>Berikut adalah tips dan panduan untuk membuat perjalanan Anda ke Indonesia lebih menyenangkan dan berkesan.</p>
+                        
+                        <div class="tips-list">
+                            <div class="tip-item">
+                                <h3>📅 1. Rencanakan di Musim yang Tepat</h3>
+                                <p>Indonesia memiliki dua musim utama: musim kemarau (April-September) dan musim hujan (Oktober-Maret). Waktu terbaik berkunjung adalah saat musim kemarau untuk cuaca yang lebih bersahabat.</p>
+                            </div>
+                            
+                            <div class="tip-item">
+                                <h3>💰 2. Siapkan Budget yang Cukup</h3>
+                                <p>Indonesia relatif terjangkau untuk wisatawan. Bujet harian sekitar Rp 300.000 - Rp 500.000 sudah cukup untuk akomodasi, makan, dan transportasi lokal. Jangan lupa menukar uang di money changer resmi.</p>
+                            </div>
+                            
+                            <div class="tip-item">
+                                <h3>🎒 3. Packing Smart</h3>
+                                <p>Bawa pakaian ringan dan nyaman, sunscreen, topi, obat-obatan pribadi, dan adapter listrik tipe C/F. Jangan lupa membawa jaket ringan karena suhu di pegunungan bisa dingin.</p>
+                            </div>
+                            
+                            <div class="tip-item">
+                                <h3>🚕 4. Gunakan Transportasi Online</h3>
+                                <p>Aplikasi seperti Grab dan Gojek sangat memudahkan perjalanan di kota-kota besar. Untuk antar pulau, gunakan pesawat atau kapal ferry yang jadwalnya bisa dicek online.</p>
+                            </div>
+                            
+                            <div class="tip-item">
+                                <h3>🍜 5. Coba Kuliner Lokal</h3>
+                                <p>Jangan lewatkan kesempatan mencicipi makanan khas seperti Nasi Goreng, Rendang, Sate, dan Gado-gado. Kuliner jalanan (street food) biasanya aman dan lezat!</p>
+                            </div>
+                            
+                            <div class="tip-item">
+                                <h3>🤝 6. Hormati Budaya Lokal</h3>
+                                <p>Indonesia memiliki beragam budaya dan adat istiadat. Berpakaian sopan saat mengunjungi tempat ibadah, minta izin sebelum memotret orang lokal, dan belajar kata-kata dasar Bahasa Indonesia.</p>
+                            </div>
+                            
+                            <div class="tip-item">
+                                <h3>📱 7. Siapkan Koneksi Internet</h3>
+                                <p>Beli kartu SIM lokal di bandara atau minimarket. Provider seperti Telkomsel, XL, dan Indosat menawarkan paket data yang terjangkau dengan coverage yang baik.</p>
+                            </div>
+                            
+                            <div class="tip-item">
+                                <h3>🏥 8. Asuransi Perjalanan</h3>
+                                <p>Sangat disarankan membeli asuransi perjalanan yang mencakup kesehatan dan evakuasi darurat, terutama jika Anda berencana melakukan aktivitas adventure.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- KONTAK -->
+                    <div id="kontak" class="page-section">
+                        <h2>Hubungi Kami</h2>
+                        <p>Ada pertanyaan atau butuh bantuan merencanakan perjalanan Anda? Jangan ragu untuk menghubungi kami!</p>
+                        
+                        <div class="contact-form">
+                            <form>
+                                <div class="form-group">
+                                    <label>Nama Lengkap</label>
+                                    <input type="text" placeholder="Masukkan nama Anda" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" placeholder="nama@email.com" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Nomor Telepon</label>
+                                    <input type="tel" placeholder="+62 812-3456-7890">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Subjek</label>
+                                    <input type="text" placeholder="Perihal pesan Anda" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Pesan</label>
+                                    <textarea placeholder="Tulis pesan Anda di sini..." required></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn" style="width: 100%; cursor: pointer; border: none; font-size: 1.1em;">
+                                    Kirim Pesan
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <div style="margin-top: 40px; text-align: center; background: #f8f9fa; padding: 30px; border-radius: 10px;">
+                            <h3 style="color: #2c3e50; margin-bottom: 20px;">Informasi Kontak</h3>
+                            <p style="margin: 10px 0;"><strong>📍 Alamat:</strong> Jl. Cendrawasih No. 90, Jakarta, Indonesia</p>
+                            <p style="margin: 10px 0;"><strong>📧 Email:</strong> info@wisataindonesia.com</p>
+                            <p style="margin: 10px 0;"><strong>📱 Telepon:</strong> +62 812-3456-7890</p>
+                            <p style="margin: 10px 0;"><strong>🕐 Jam Operasional:</strong> Senin - Jumat, 09:00 - 17:00 WIB</p>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            
+            <!-- FOOTER -->
+            <tr>
+                <td colspan="3" class="footer">
+                    <div class="footer-content">
+                        <h3>Wisata Indonesia</h3>
+                        <p>📍 Jakarta, Indonesia</p>
+                        <p>📧 info@wisataindonesia.com</p>
+                        <p>📱 +62 812-3456-7890</p>
+                        
+                        <div class="social-links">
+                            <a href="#">Facebook</a> |
+                            <a href="#">Instagram</a> |
+                            <a href="#">Twitter</a> |
+                            <a href="#">YouTube</a>
+                        </div>
+                    </div>
+                    <p>&copy; 2025 Wisata Indonesia. All Rights Reserved.</p>
+                </td>
+            </tr>
+        </table>
+    </div>
+    
+    <!-- MODAL DETAIL WISATA -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+    
+    <script>
+        // Data detail wisata
+        const wisataData = {
+            bromo: {
+                icon: '🌋',
+                title: 'Gunung Bromo',
+                subtitle: 'Probolinggo, Jawa Timur',
+                deskripsi: 'Gunung Bromo adalah salah satu gunung berapi paling ikonik di Indonesia yang terletak di kawasan Taman Nasional Bromo Tengger Semeru. Dengan ketinggian 2.329 meter di atas permukaan laut, Bromo menawarkan pemandangan sunrise yang spektakuler dan lautan pasir yang luas.',
+                lokasi: 'Terletak di empat kabupaten: Probolinggo, Pasuruan, Lumajang, dan Malang, Jawa Timur',
+                aktivitas: [
+                    'Menyaksikan sunrise dari Penanjakan',
+                    'Trekking ke kawah Gunung Bromo',
+                    'Berkuda melintasi lautan pasir',
+                    'Fotografi landscape dan astrofotografi',
+                    'Mengunjungi Pura Luhur Poten'
+                ],
+                tips: [
+                    'Datang pagi-pagi untuk menyaksikan sunrise (sekitar jam 3-4 pagi)',
+                    'Siapkan jaket tebal karena suhu sangat dingin',
+                    'Gunakan masker untuk melindungi dari debu vulkanik',
+                    'Sewa jeep untuk menuju lokasi atau naik motor trail',
+                    'Booking penginapan jauh-jauh hari saat musim liburan'
+                ],
+                tiket: 'Rp 34.000 (WNI) / Rp 220.000 (WNA)',
+                waktuTerbaik: 'April - Oktober (musim kemarau)'
+            },
+            bali: {
+                icon: '🏖️',
+                title: 'Bali',
+                subtitle: 'Pulau Dewata',
+                deskripsi: 'Bali adalah pulau yang terkenal di seluruh dunia dengan keindahan pantai, budaya yang kaya, pura-pura yang megah, dan keramahan penduduknya. Pulau ini menawarkan berbagai pilihan wisata dari pantai, gunung, hingga wisata budaya dan kuliner.',
+                lokasi: 'Provinsi Bali, Indonesia',
+                aktivitas: [
+                    'Surfing di Pantai Kuta, Uluwatu, atau Canggu',
+                    'Mengunjungi Pura Tanah Lot dan Pura Uluwatu',
+                    'Snorkeling dan diving di Nusa Penida',
+                    'Trekking di Sawah Tegallalang',
+                    'Yoga dan wellness retreat di Ubud',
+                    'Menonton pertunjukan Kecak Dance',
+                    'Wisata kuliner dan kopi di Ubud'
+                ],
+                tips: [
+                    'Sewa motor atau mobil untuk mobilitas yang lebih fleksibel',
+                    'Hormati adat dan budaya lokal saat mengunjungi pura',
+                    'Hindari musim liburan jika ingin suasana lebih tenang',
+                    'Coba kuliner lokal seperti Babi Guling dan Bebek Betutu',
+                    'Gunakan aplikasi transportasi online untuk kemudahan'
+                ],
+                tiket: 'Bervariasi tergantung destinasi (Rp 15.000 - Rp 100.000)',
+                waktuTerbaik: 'April - Oktober'
+            },
+            komodo: {
+                icon: '🐉',
+                title: 'Taman Nasional Komodo',
+                subtitle: 'Nusa Tenggara Timur',
+                deskripsi: 'Taman Nasional Komodo adalah situs Warisan Dunia UNESCO yang menjadi habitat asli komodo, kadal terbesar di dunia. Selain komodo, taman nasional ini juga terkenal dengan keindahan bawah lautnya yang menakjubkan dan pantai pink yang unik.',
+                lokasi: 'Pulau Komodo, Rinca, dan Padar di Nusa Tenggara Timur',
+                aktivitas: [
+                    'Trekking melihat komodo di habitat aslinya',
+                    'Snorkeling dan diving dengan manta ray',
+                    'Mengunjungi Pink Beach (Pantai Merah)',
+                    'Hiking ke Puncak Pulau Padar',
+                    'Island hopping ke pulau-pulau sekitar',
+                    'Fotografi wildlife dan underwater'
+                ],
+                tips: [
+                    'Gunakan jasa tour operator resmi dan ranger',
+                    'Jangan mendekati komodo terlalu dekat',
+                    'Bawa peralatan snorkeling sendiri atau sewa di kapal',
+                    'Siapkan fisik yang prima untuk trekking',
+                    'Booking liveaboard untuk pengalaman yang lebih lengkap',
+                    'Hindari membawa makanan yang berbau menyengat'
+                ],
+                tiket: 'Rp 150.000 (weekday) / Rp 225.000 (weekend) untuk WNI',
+                waktuTerbaik: 'April - Desember'
+            },
+            borobudur: {
+                icon: '🏛️',
+                title: 'Candi Borobudur',
+                subtitle: 'Magelang, Jawa Tengah',
+                deskripsi: 'Candi Borobudur adalah candi Buddha terbesar di dunia dan merupakan salah satu situs Warisan Dunia UNESCO. Dibangun pada abad ke-8, candi ini memiliki arsitektur yang megah dengan 2.672 panel relief dan 504 arca Buddha.',
+                lokasi: 'Desa Borobudur, Magelang, Jawa Tengah',
+                aktivitas: [
+                    'Menyaksikan sunrise dari atas candi',
+                    'Berkeliling melihat relief dan stupa',
+                    'Mengunjungi museum Borobudur',
+                    'Bersepeda keliling desa sekitar candi',
+                    'Mencoba naik kereta kelinci',
+                    'Mengunjungi Candi Mendut dan Pawon'
+                ],
+                tips: [
+                    'Datang pagi untuk menghindari panas dan keramaian',
+                    'Gunakan pakaian sopan (tidak terlalu terbuka)',
+                    'Booking sunrise tour untuk pengalaman istimewa',
+                    'Bawa topi dan sunscreen',
+                    'Manfaatkan jasa pemandu untuk mengetahui sejarah lengkap',
+                    'Kunjungi saat Waisak untuk melihat perayaan istimewa'
+                ],
+                tiket: 'Rp 50.000 (WNI) / USD 25 (WNA)',
+                waktuTerbaik: 'Sepanjang tahun, terbaik saat musim kemarau'
+            },
+            rajaampat: {
+                icon: '🏔️',
+                title: 'Raja Ampat',
+                subtitle: 'Papua Barat Daya',
+                deskripsi: 'Raja Ampat adalah surga bagi para penyelam dengan keanekaragaman hayati laut terkaya di dunia. Kepulauan ini terdiri dari lebih dari 1.500 pulau kecil dengan pemandangan karst yang spektakuler dan pantai-pantai berpasir putih yang eksotis.',
+                lokasi: 'Kepulauan Raja Ampat, Papua Barat Daya',
+                aktivitas: [
+                    'Diving dan snorkeling di spot terbaik dunia',
+                    'Island hopping ke Pianemo dan Wayag',
+                    'Trekking ke puncak karst untuk view spektakuler',
+                    'Mengunjungi kampung tradisional Arborek',
+                    'Bird watching untuk melihat Cendrawasih',
+                    'Kayaking di laguna-laguna tersembunyi'
+                ],
+                tips: [
+                    'Datang saat Oktober - April untuk kondisi laut terbaik',
+                    'Booking jauh-jauh hari karena terbatasnya akomodasi',
+                    'Siapkan budget yang cukup (destinasi premium)',
+                    'Bawa peralatan diving/snorkeling sendiri',
+                    'Beli PIN Raja Ampat (wajib) untuk konservasi',
+                    'Hormati aturan adat dan lingkungan'
+                ],
+                tiket: 'PIN Raja Ampat: Rp 1.000.000 (berlaku 1 tahun)',
+                waktuTerbaik: 'Oktober - April'
+            },
+            toba: {
+                icon: '🌊',
+                title: 'Danau Toba',
+                subtitle: 'Sumatera Utara',
+                deskripsi: 'Danau Toba adalah danau vulkanik terbesar di dunia dan di Asia Tenggara. Danau ini terbentuk dari letusan supervolcano sekitar 74.000 tahun yang lalu. Di tengah danau terdapat Pulau Samosir yang menjadi rumah bagi budaya Batak yang kaya.',
+                lokasi: 'Sumatera Utara (melintasi 7 kabupaten)',
+                aktivitas: [
+                    'Berkeliling Pulau Samosir',
+                    'Mengunjungi desa tradisional Batak',
+                    'Berenang dan watersport di danau',
+                    'Trekking ke air terjun Sipiso-piso',
+                    'Mengunjungi makam Raja Sidabutar',
+                    'Menikmati sunset dari Bukit Holbung',
+                    'Mencoba kuliner khas Batak'
+                ],
+                tips: [
+                    'Sewa motor untuk menjelajahi Pulau Samosir',
+                    'Coba menginap di homestay tradisional',
+                    'Jangan lewatkan ikan mas arsik dan saksang',
+                    'Bawa jaket karena suhu bisa dingin di malam hari',
+                    'Naik kapal ferry dari Parapat ke Samosir',
+                    'Kunjungi Pasar Tomok untuk oleh-oleh'
+                ],
+                tiket: 'Gratis (beberapa objek wisata dikenakan biaya Rp 5.000 - Rp 10.000)',
+                waktuTerbaik: 'Sepanjang tahun, ideal saat musim kemarau'
+            }
+        };
+        
+        <!-- Ganti fungsi showDetail & showPage di script dengan ini -->
+
+  function showDetail(wisataId) {
+      const data = wisataData[wisataId];
+      const modal = document.getElementById('modal');
+      const modalBody = document.getElementById('modal-body');
+
+      modalBody.innerHTML = `
+          <div class="modal-icon">${data.icon}</div>
+          <h2>${data.title}</h2>
+          <p style="color: #667eea; font-size: 1.2em; margin-bottom: 20px;">${data.subtitle}</p>
+
+          <div class="info-section">
+              <h3>📝 Deskripsi</h3>
+              <p>${data.deskripsi}</p>
+          </div>
+
+          <div class="info-section">
+              <h3>📍 Lokasi</h3>
+              <p>${data.lokasi}</p>
+          </div>
+
+          <div class="info-section">
+              <h3>🎯 Aktivitas yang Bisa Dilakukan</h3>
+              <ul>
+                  ${data.aktivitas.map(item => `<li>${item}</li>`).join('')}
+              </ul>
+          </div>
+
+          <div class="info-section">
+              <h3>💡 Tips Berkunjung</h3>
+              <ul>
+                  ${data.tips.map(item => `<li>${item}</li>`).join('')}
+              </ul>
+          </div>
+
+          <div class="info-section">
+              <h3>🎫 Harga Tiket</h3>
+              <p>${data.tiket}</p>
+          </div>
+
+          <div class="info-section">
+              <h3>📅 Waktu Terbaik Berkunjung</h3>
+              <p>${data.waktuTerbaik}</p>
+          </div>
+      `;
+
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+      const modal = document.getElementById('modal');
+      modal.classList.remove('active');
+      document.body.style.overflow = 'auto';
+  }
+
+  // Tutup modal saat klik di luar konten
+  window.onclick = function(event) {
+      const modal = document.getElementById('modal');
+      if (event.target == modal) {
+          closeModal();
+      }
+  }
+
+  function showPage(pageId, el) {
+      // Sembunyikan semua halaman
+      const sections = document.querySelectorAll('.page-section');
+      sections.forEach(section => {
+          section.classList.remove('active');
+      });
+
+      // Tampilkan halaman yang dipilih
+      const target = document.getElementById(pageId);
+      if (target) target.classList.add('active');
+
+      // Update menu aktif
+      const menuLinks = document.querySelectorAll('.menu a');
+      menuLinks.forEach(link => {
+          link.classList.remove('active');
+      });
+      if (el) el.classList.add('active');
+
+      // Scroll ke atas
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+    </script>
+</body>
+</html>
